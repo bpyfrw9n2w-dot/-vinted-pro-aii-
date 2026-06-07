@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vinted Pro AI ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07071a;--card:#10102a;--card2:#14143a;--border:#1f1f42;
+  --purple:#8b5cf6;--purple2:#a78bfa;--purple3:#7c3aed;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;--blue:#60a5fa;
+  --text:#e8e4ff;--muted:#6b6b9a;--dark:#08081e;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* HEADER */
+#header{height:62px;background:var(--dark);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.logo-text{font-size:17px;font-weight:800;letter-spacing:-.4px}
+.logo-sub{font-size:11px;color:var(--muted)}
+.header-right{display:flex;gap:8px;align-items:center}
+.badge{padding:3px 11px;border-radius:20px;font-size:11px;font-weight:700}
+
+/* TABS */
+#nav{background:var(--dark);border-bottom:1px solid var(--border);padding:0 28px;display:flex;gap:0;overflow-x:auto}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:14px 18px;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:.15s;margin-bottom:-1px}
+.tab-btn.active{color:var(--purple2);border-bottom-color:var(--purple)}
+.tab-btn:hover:not(.active){color:var(--text)}
+
+/* CONTENT */
+#content{max-width:1160px;margin:0 auto;padding:24px 20px}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.card.glow{border-color:rgba(139,92,246,.6);box-shadow:0 0 28px rgba(139,92,246,.15)}
+.card-title{font-size:14px;font-weight:800;color:var(--purple2);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* FORM */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.field label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.field input,.field textarea,.field select{
+  background:var(--dark);border:1px solid var(--border);border-radius:9px;
+  padding:10px 13px;color:var(--text);font-size:13px;outline:none;
+  font-family:inherit;transition:border .15s;width:100%
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+.field textarea{resize:vertical}
+select option{background:var(--dark)}
+
+/* BUTTONS */
+.btn{border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+.btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-purple{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}
+.btn-green{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
+.btn-amber{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
+.btn-red{background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple2)}
+.btn-sm{padding:7px 13px;font-size:12px;border-radius:8px}
+.btn-full{width:100%;justify-content:center}
+
+/* DROP ZONE */
+.dropzone{border:2px dashed var(--border);border-radius:13px;background:var(--dark);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:160px;transition:.2s;position:relative;overflow:hidden}
+.dropzone.drag{border-color:var(--purple);background:rgba(139,92,246,.06)}
+.dropzone:hover{border-color:var(--purple);background:rgba(139,92,246,.04)}
+.dropzone img{max-height:220px;max-width:100%;object-fit:contain;border-radius:8px}
+.dropzone-hint{font-size:13px;color:var(--muted)}
+.dropzone-hint2{font-size:11px;color:var(--border)}
+
+/* RESULT BOXES */
+.result-box{background:var(--dark);border:1px solid var(--border);border-radius:11px;padding:14px}
+.result-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.result-value{color:var(--text);font-size:14px;line-height:1.65}
+.result-value.big{font-size:22px;font-weight:800;color:var(--green)}
+
+/* STAT CARD */
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
+.stat-icon{font-size:24px;margin-bottom:6px}
+.stat-val{font-size:22px;font-weight:800;margin-bottom:3px}
+.stat-label{font-size:11px;color:var(--muted)}
+
+/* TABLE */
+.table-header,.table-row{display:grid;padding:10px 14px;gap:10px;align-items:center}
+.table-header{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--border)}
+.table-row{font-size:13px;border-bottom:1px solid rgba(31,31,66,.6)}
+.table-row:last-child{border-bottom:none}
+.table-row:nth-child(odd){background:rgba(8,8,30,.35)}
+.table-row:hover{background:rgba(139,92,246,.05)}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:rgba(139,92,246,.18);color:var(--purple2);border:1px solid rgba(139,92,246,.3)}
+
+/* SPINNER */
+.spinner-wrap{display:flex;align-items:center;gap:9px;color:var(--purple2)}
+.spinner{width:17px;height:17px;border:2px solid var(--border);border-top-color:var(--purple);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(168,85,247,.5)}50%{box-shadow:0 0 70px rgba(168,85,247,.9)}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fadein{animation:fadein .25s ease}
+
+/* CHAT */
+.chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0}
+.msg{max-width:82%;padding:10px 14px;font-size:13px;line-height:1.6;border-radius:14px}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-bottom-right-radius:4px}
+.msg.assistant{align-self:flex-start;background:var(--dark);border:1px solid var(--border);color:var(--text);border-bottom-left-radius:4px}
+
+/* COMPTA */
+.live-preview{background:var(--dark);border:1px solid var(--border);border-radius:11px;padding:16px;display:flex;gap:20px;align-items:center;margin-top:12px}
+.live-preview-stat{text-align:center;flex:1}
+.live-preview-val{font-size:24px;font-weight:800}
+.live-preview-label{font-size:10px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+/* MINI BAR CHART */
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:20px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4;height:100%;justify-content:flex-end}
+.bar{width:100%;border-radius:5px 5px 0 0;min-height:6px;background:linear-gradient(180deg,#8b5cf6,#a855f7);transition:.3s}
+.bar-lbl{font-size:9px;color:var(--muted);text-align:center;margin-top:4px;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-val{font-size:10px;color:var(--green);font-weight:700;text-align:center}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;width:min(500px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+/* IMAGE */
+.img-result{border-radius:12px;width:100%;display:block;object-fit:cover}
+.img-placeholder{min-height:280px;background:var(--dark);border:2px dashed var(--border);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px}
+.img-placeholder .big-icon{font-size:48px}
+
+/* COPY BTN */
+.copy-btn{background:rgba(31,31,66,.8);border:1px solid var(--border);border-radius:7px;padding:3px 9px;color:var(--muted);font-size:11px;cursor:pointer;font-weight:700;transition:.15s}
+.copy-btn:hover{border-color:var(--purple);color:var(--purple2)}
+.copy-btn.copied{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.4);color:var(--green)}
+
+/* SURPRISE */
+.reveal-btn{background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);border:none;border-radius:16px;padding:18px 44px;color:#fff;font-weight:800;font-size:17px;cursor:pointer;animation:pulse 2s infinite;font-family:inherit}
+
+/* QUICK QUESTION CHIPS */
+.chip-btn{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-radius:20px;padding:6px 14px;color:var(--purple2);font-size:12px;cursor:pointer;font-family:inherit;transition:.15s}
+.chip-btn:hover{background:rgba(139,92,246,.2)}
+
+/* MISC */
+.section-sep{height:1px;background:var(--border);margin:18px 0}
+.empty-state{text-align:center;padding:36px 0;color:var(--muted)}
+.empty-state .big{font-size:38px;margin-bottom:8px}
+.flex-row{display:flex;align-items:center;gap:10px}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.advice-box{padding:12px 16px;background:rgba(139,92,246,.08);border-left:3px solid var(--purple);font-size:13px;color:var(--purple2);line-height:1.7;white-space:pre-line}
+
+/* Responsive fallback for right column height issues */
+.right-col{min-height:400px;display:flex;flex-direction:column}
+.right-col .card{flex:1;display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="logo">
+    <div class="logo-icon">👗</div>
+    <div>
+      <div class="logo-text">Vinted Pro AI</div>
+      <div class="logo-sub">Ton assistant IA pour vendre + vite & + cher</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="global-profit-badge" style="display:none" class="badge" style="background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3)"></span>
+    <span class="badge" style="background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.28)">● Live</span>
+    <span class="badge" style="background:rgba(139,92,246,.15);color:#a78bfa;border:1px solid rgba(139,92,246,.3)">Pro ✨</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div id="nav">
+  <button class="tab-btn active" onclick="switchTab(0)">✨ Annonce</button>
+  <button class="tab-btn" onclick="switchTab(1)">🖼️ Image IA</button>
+  <button class="tab-btn" onclick="switchTab(2)">💰 Compta</button>
+  <button class="tab-btn" onclick="switchTab(3)">📊 Dashboard</button>
+  <button class="tab-btn" onclick="switchTab(4)">🎁 Surprise</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+
+<!-- ═══════ TAB 0: ANNONCE ═══════ -->
+<div class="tab-pane active" id="tab-0">
+  <div class="grid2">
+
+    <!-- LEFT: Upload + form -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card">
+        <div class="card-title">📸 Photo de ton article</div>
+        <div class="dropzone" id="ann-drop" onclick="document.getElementById('ann-file').click()"
+          ondragover="event.preventDefault();this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="handleAnnDrop(event)">
+          <input type="file" id="ann-file" accept="image/*" style="display:none" onchange="handleAnnFile(this.files[0])"/>
+          <div id="ann-drop-content">
+            <div style="font-size:42px;text-align:center">📷</div>
+            <div class="dropzone-hint">Glisse ta photo ici</div>
+            <div class="dropzone-hint2">ou clique pour choisir</div>
+          </div>
+        </div>
+        <div id="ann-change-btn" style="display:none;margin-top:10px">
+          <button class="btn btn-outline btn-sm" onclick="clearAnnImage()">✕ Changer la photo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💬 Infos supplémentaires <span style="font-size:11px;color:var(--muted);font-weight:500">(optionnel)</span></div>
+        <div class="field">
+          <textarea id="ann-extra" rows="3" placeholder="Taille, couleur, défaut visible, marque si connue…"></textarea>
+        </div>
+        <button class="btn btn-purple btn-full" id="ann-gen-btn" onclick="generateAnnonce()" disabled>
+          ✨ Générer l'annonce parfaite
+        </button>
+        <div id="ann-spinner" style="display:none;margin-top:12px">
+          <div class="spinner-wrap"><div class="spinner"></div><span>Claude analyse ta photo…</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Result -->
+    <div class="right-col">
+      <div class="card" id="ann-result-card">
+        <div class="flex-between" style="margin-bottom:16px">
+          <div class="card-title" style="margin-bottom:0">🎯 Annonce générée</div>
+          <button class="btn btn-outline btn-sm" id="ann-copy-all-btn" style="display:none" onclick="copyAnnAll()">📋 Copier tout</button>
+        </div>
+
+        <div id="ann-empty" class="empty-state">
+          <div class="big">📋</div>
+          <div>Ajoute une photo et génère<br>ton annonce optimisée</div>
+        </div>
+
+        <div id="ann-result" style="display:none;flex-direction:column;gap:13px;flex:1">
+          <!-- Title -->
+          <div class="result-box">
+            <div class="result-label">Titre <button class="copy-btn" onclick="copyField('ann-title-val','copy-title')">Copier</button></div>
+            <div id="ann-title-val" class="result-value" style="font-weight:800;font-size:15px"></div>
+          </div>
+          <!-- Meta row -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px">
+            <div class="result-box" style="text-align:center">
+              <div class="result-label" style="justify-content:center">Marque</div>
+              <div id="ann-brand-val" style="color:var(--blue);font-weight:800;font-size:13px"></div>
+            </div>
+            <div class="result-box" style="text-align:center">
+              <div class="result-label" style="justify-content:center">Catégorie</div>
+              <div id="ann-cat-val" style="color:var(--purple2);font-weight:700;font-size:12px"></div>
+            </div>
+            <div class="result-box" style="text-align:center">
+              <div class="result-label" style="justify-content:center">État</div>
+              <div id="ann-cond-val" style="color:var(--amber);font-weight:700;font-size:12px"></div>
+            </div>
+            <div class="result-box" style="text-align:center">
+              <div class="result-label" style="justify-content:center">Prix</div>
+              <div id="ann-price-val" style="color:var(--green);font-weight:800;font-size:20px"></div>
+            </div>
+          </div>
+          <!-- Description -->
+          <div class="result-box" style="flex:1">
+            <div class="result-label">Description <button class="copy-btn" onclick="copyField('ann-desc-val','copy-desc')">Copier</button></div>
+            <div id="ann-desc-val" class="result-value" style="white-space:pre-line;font-size:13px;color:var(--purple2)"></div>
+          </div>
+          <!-- Tags -->
+          <div id="ann-tags-wrap" class="tags"></div>
+          <!-- Copy all -->
+          <button class="btn btn-green btn-full" onclick="copyAnnAll()" id="ann-copy-btn2">📋 Copier tout pour Vinted</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ TAB 1: IMAGE IA ═══════ -->
+<div class="tab-pane" id="tab-1">
+  <!-- Mode toggle -->
+  <div style="display:flex;gap:10px;margin-bottom:20px">
+    <button class="btn btn-purple" id="img-mode-enhance" onclick="setImgMode('enhance')">🪄 Améliorer ma photo</button>
+    <button class="btn btn-outline" id="img-mode-gen" onclick="setImgMode('generate')">🎨 Créer de zéro</button>
+  </div>
+
+  <div class="grid2">
+    <!-- LEFT -->
+    <div style="display:flex;flex-direction:column;gap:18px">
+
+      <!-- ENHANCE panel -->
+      <div class="card" id="img-enhance-panel">
+        <div class="card-title">🪄 Amélioration IA de ta photo</div>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:14px;line-height:1.6">Glisse ta photo existante → l'IA la transforme en <strong style="color:var(--text)">photo studio professionnelle</strong> qui donne envie d'acheter ✨</p>
+        <div class="dropzone" id="img-enhance-drop"
+          onclick="document.getElementById('img-enhance-file').click()"
+          ondragover="event.preventDefault();this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="handleImgEnhanceDrop(event)">
+          <input type="file" id="img-enhance-file" accept="image/*" style="display:none" onchange="handleImgEnhanceFile(this.files[0])"/>
+          <div id="img-enhance-drop-content">
+            <div style="font-size:40px;text-align:center">📷</div>
+            <div class="dropzone-hint">Glisse ta photo à améliorer</div>
+            <div class="dropzone-hint2">ou clique pour choisir</div>
+          </div>
+        </div>
+        <div id="img-enhance-btns" style="display:none;margin-top:12px;display:flex;flex-direction:column;gap:10px">
+          <button class="btn btn-purple btn-full" id="img-enhance-btn" onclick="enhanceImage()">🚀 Améliorer la photo</button>
+          <button class="btn btn-outline btn-sm" onclick="clearEnhanceImage()">✕ Changer</button>
+        </div>
+        <div id="img-enhance-spinner" style="display:none;margin-top:12px">
+          <div class="spinner-wrap"><div class="spinner"></div><span id="img-enhance-phase">Analyse en cours…</span></div>
+        </div>
+      </div>
+
+      <!-- GENERATE panel -->
+      <div class="card" id="img-gen-panel" style="display:none">
+        <div class="card-title">🎨 Créer une photo de zéro</div>
+        <div class="field">
+          <label>Description de l'article *</label>
+          <textarea id="img-gen-desc" rows="3" placeholder="Ex: Robe d'été fleurie rose et blanche taille M, légère…"></textarea>
+        </div>
+        <div class="field">
+          <label>Style photo</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px" id="style-grid">
+            <button class="btn btn-outline btn-sm style-btn active-style" onclick="selectStyle(this,'Studio blanc épuré')">Studio blanc</button>
+            <button class="btn btn-outline btn-sm style-btn" onclick="selectStyle(this,'Fond naturel bois')">Fond bois naturel</button>
+            <button class="btn btn-outline btn-sm style-btn" onclick="selectStyle(this,'Flat lay élégant')">Flat lay élégant</button>
+            <button class="btn btn-outline btn-sm style-btn" onclick="selectStyle(this,'Lumière dorée lifestyle')">Lumière dorée</button>
+            <button class="btn btn-outline btn-sm style-btn" onclick="selectStyle(this,'Mode éditoriale magazine')">Mode éditoriale</button>
+            <button class="btn btn-outline btn-sm style-btn" onclick="selectStyle(this,'Minimaliste fond gris doux')">Minimaliste gris</button>
+          </div>
+        </div>
+        <button class="btn btn-purple btn-full" id="img-gen-btn" onclick="generateImage()">✨ Générer la photo</button>
+        <div id="img-gen-spinner" style="display:none;margin-top:12px">
+          <div class="spinner-wrap"><div class="spinner"></div><span id="img-gen-phase">Génération en cours…</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Result -->
+    <div class="right-col">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:16px">
+          <div class="card-title" style="margin-bottom:0">📸 Photo générée</div>
+          <button class="btn btn-outline btn-sm" id="img-download-btn" style="display:none" onclick="downloadImage()">⬇️ Télécharger</button>
+        </div>
+        <div id="img-placeholder" class="img-placeholder">
+          <div class="big-icon">🖼️</div>
+          <div>Ta photo apparaîtra ici</div>
+          <div style="font-size:11px;color:var(--border)">Génération IA en 15-30s</div>
+        </div>
+        <div id="img-loading" style="display:none">
+          <div class="img-placeholder">
+            <div style="font-size:40px">⚡</div>
+            <div class="spinner-wrap"><div class="spinner"></div><span id="img-result-phase">Génération…</span></div>
+            <div style="font-size:11px;color:var(--border)">Patience, ça arrive…</div>
+          </div>
+        </div>
+        <div id="img-result-wrap" style="display:none;flex-direction:column;gap:12px">
+          <div style="position:relative">
+            <img id="img-result" class="img-result" src="" alt="Photo générée" onerror="imgError()"/>
+            <div style="position:absolute;top:10px;left:10px;background:var(--purple);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px">✨ Générée par IA</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-green" onclick="downloadImage()">⬇️ Télécharger</button>
+            <button class="btn btn-outline" onclick="resetImage()">🔄 Recommencer</button>
+          </div>
+        </div>
+        <div id="img-error-wrap" style="display:none;margin-top:12px">
+          <div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:14px;color:#ef4444;font-size:13px">
+            ⚠️ La génération a échoué. Essaie avec une description plus précise ou réessaie.
+            <br><button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="resetImage()">Réessayer</button>
+          </div>
+        </div>
+        <div id="img-prompt-box" style="display:none;margin-top:12px">
+          <div class="result-box">
+            <div class="result-label">Prompt IA utilisé</div>
+            <div id="img-prompt-text" style="font-size:11px;color:var(--muted);line-height:1.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TAB 2: COMPTA ═══════ -->
+<div class="tab-pane" id="tab-2">
+
+  <!-- Summary stats -->
+  <div class="grid4" style="margin-bottom:20px" id="compta-stats">
+    <div class="stat-card"><div class="stat-icon">💸</div><div class="stat-val" id="c-stat-invest" style="color:var(--red)">0€</div><div class="stat-label">Investi</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="c-stat-sell" style="color:var(--green)">0€</div><div class="stat-label">Revenus</div></div>
+    <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="c-stat-profit" style="color:var(--purple2)">0€</div><div class="stat-label">Bénéfice net</div></div>
+    <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-val" id="c-stat-coeff" style="color:var(--amber)">—</div><div class="stat-label">Coeff. moyen</div></div>
+  </div>
+
+  <!-- Add sale card -->
+  <div class="card" id="compta-add-card" style="margin-bottom:20px">
+    <div class="flex-between">
+      <div class="card-title" style="margin-bottom:0">➕ Nouvelle vente</div>
+      <button class="btn btn-purple btn-sm" id="compta-toggle-btn" onclick="toggleComptaForm()">+ Ajouter une vente</button>
+    </div>
+
+    <div id="compta-form" style="display:none;margin-top:20px">
+      <div class="section-sep" style="margin-top:0;margin-bottom:18px"></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;align-items:end">
+        <div class="field" style="margin-bottom:0">
+          <label>Article *</label>
+          <input type="text" id="c-item" placeholder="Ex: Robe Zara fleurie M"/>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Prix achat (€) *</label>
+          <input type="number" id="c-buy" placeholder="5" min="0" step="0.01" oninput="updateLivePreview()"/>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Prix vente (€) *</label>
+          <input type="number" id="c-sell" placeholder="25" min="0" step="0.01" oninput="updateLivePreview()"/>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Date</label>
+          <input type="date" id="c-date"/>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Plateforme</label>
+          <select id="c-platform">
+            <option>Vinted</option><option>Leboncoin</option><option>eBay</option><option>Depop</option><option>Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live calc -->
+      <div class="live-preview" id="live-preview" style="display:none">
+        <div class="live-preview-stat">
+          <div class="live-preview-val" id="lp-margin" style="color:var(--green)">—</div>
+          <div class="live-preview-label">Bénéfice</div>
+        </div>
+        <div class="live-preview-stat">
+          <div class="live-preview-val" id="lp-coeff" style="color:var(--amber)">—</div>
+          <div class="live-preview-label">Coefficient</div>
+        </div>
+        <div class="live-preview-stat">
+          <div class="live-preview-val" id="lp-pct" style="color:var(--purple2)">—</div>
+          <div class="live-preview-label">Rentabilité</div>
+        </div>
+        <div style="flex:1;text-align:right">
+          <div id="lp-msg" style="font-size:13px;color:var(--muted)"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn btn-green" onclick="addSale()">✅ Enregistrer la vente</button>
+        <button class="btn btn-outline" onclick="toggleComptaForm()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sales list -->
+  <div class="card">
+    <div class="flex-between" style="margin-bottom:16px">
+      <div class="card-title" style="margin-bottom:0">📋 Historique <span id="sale-count-badge" style="background:rgba(139,92,246,.15);color:var(--purple2);padding:2px 8px;border-radius:10px;font-size:11px">0 vente</span></div>
+    </div>
+    <div id="sales-empty" class="empty-state">
+      <div class="big">📭</div>
+      <div>Aucune vente encore.<br>Clique sur "+ Ajouter une vente" !</div>
+    </div>
+    <div id="sales-table" style="display:none">
+      <div class="table-header" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 100px">
+        <span>Article</span><span>Achat</span><span>Vente</span><span>Bénéfice</span><span>x Coeff</span><span>Date</span><span>Actions</span>
+      </div>
+      <div id="sales-rows"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TAB 3: DASHBOARD ═══════ -->
+<div class="tab-pane" id="tab-3">
+  <div class="grid4" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="d-profit" style="color:var(--green)">0€</div><div class="stat-label">Bénéfice total</div></div>
+    <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-val" id="d-count" style="color:var(--purple2)">0</div><div class="stat-label">Ventes totales</div></div>
+    <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="d-coeff" style="color:var(--amber)">—</div><div class="stat-label">Coeff. moyen</div></div>
+    <div class="stat-card"><div class="stat-icon">💸</div><div class="stat-val" id="d-invest" style="color:var(--blue)">0€</div><div class="stat-label">Capital investi</div></div>
+  </div>
+
+  <div class="grid2">
+    <!-- Bar chart -->
+    <div class="card">
+      <div class="card-title">📊 Bénéfice par vente</div>
+      <div id="dash-chart-empty" class="empty-state" style="padding:20px 0">
+        <div class="big">📊</div>
+        <div style="font-size:13px">Ajoute des ventes dans la Compta<br>pour voir le graphique</div>
+      </div>
+      <div id="dash-chart" class="bar-chart" style="display:none"></div>
+    </div>
+
+    <!-- Right col -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card glow" id="dash-best-card" style="display:none">
+        <div style="font-size:10px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">🏆 Meilleure vente</div>
+        <div id="dash-best-name" style="font-weight:800;font-size:15px;margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px" id="dash-best-badges"></div>
+        <div id="dash-best-detail" style="margin-top:8px;font-size:12px;color:var(--muted)"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💡 Conseils pro</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div class="flex-row"><span style="font-size:18px">📸</span><span style="font-size:13px;color:var(--muted)">Mets 4-5 photos par annonce → <strong style="color:var(--text)">+62% de vues</strong></span></div>
+          <div class="flex-row"><span style="font-size:18px">🕐</span><span style="font-size:13px;color:var(--muted)">Publie le <strong style="color:var(--text)">jeudi 19h</strong> pour maximiser la visibilité</span></div>
+          <div class="flex-row"><span style="font-size:18px">⚡</span><span style="font-size:13px;color:var(--muted)">Réponds en <strong style="color:var(--text)">&lt;1h</strong> → meilleure note vendeur</span></div>
+          <div class="flex-row"><span style="font-size:18px">💬</span><span style="font-size:13px;color:var(--muted)">Active le <strong style="color:var(--text)">bump auto</strong> pour remonter tes annonces</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TAB 4: SURPRISE ═══════ -->
+<div class="tab-pane" id="tab-4">
+  <div id="surprise-reveal" style="text-align:center;padding:60px 20px;display:flex;flex-direction:column;align-items:center;gap:22px">
+    <div style="font-size:80px">🎁</div>
+    <div style="font-size:26px;font-weight:800;color:var(--purple2)">Ta surprise t'attend…</div>
+    <div style="color:var(--muted);font-size:15px;max-width:420px;line-height:1.6">Un <strong style="color:var(--text)">coach IA Vinted personnel</strong> qui connaît tes ventes et te donne des conseils sur-mesure + une citation motivante du jour.</div>
+    <button class="reveal-btn" onclick="revealSurprise()">🎉 Révéler la surprise !</button>
+  </div>
+
+  <div id="surprise-content" style="display:none;flex-direction:column;gap:20px">
+    <!-- Quote -->
+    <div class="card glow" style="text-align:center;padding:28px">
+      <div style="font-size:10px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px">✨ Citation du jour</div>
+      <div id="quote-text" style="font-size:18px;font-weight:700;color:var(--text);line-height:1.5;font-style:italic;margin-bottom:16px">&nbsp;</div>
+      <div id="quote-spinner" style="display:none;justify-content:center"><div class="spinner-wrap"><div class="spinner"></div><span>Génération…</span></div></div>
+      <button class="btn btn-purple btn-sm" onclick="fetchQuote()">🔄 Nouvelle citation</button>
+    </div>
+
+    <!-- Coach Chat -->
+    <div class="card" style="display:flex;flex-direction:column;height:480px">
+      <div class="card-title">🤖 Coach IA Vinted — Pose toutes tes questions</div>
+      <div class="chat-messages" id="chat-messages">
+        <div style="text-align:center;padding:24px 0;color:var(--muted)">
+          <div style="font-size:36px;margin-bottom:8px">👋</div>
+          <div style="font-size:13px">Salut ! Je suis ton coach Vinted IA.<br>Demande-moi n'importe quoi sur la revente !</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px" id="chip-row">
+            <button class="chip-btn" onclick="sendChip(this)">Comment fixer mes prix ?</button>
+            <button class="chip-btn" onclick="sendChip(this)">Quels articles se vendent le mieux ?</button>
+            <button class="chip-btn" onclick="sendChip(this)">Comment faire de meilleures photos ?</button>
+            <button class="chip-btn" onclick="sendChip(this)">Analyse mes ventes</button>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;gap:10px;margin-top:10px">
+        <input type="text" id="chat-input" placeholder="Pose ta question au coach…" onkeydown="if(event.key==='Enter')sendChat()"
+          style="flex:1;background:var(--dark);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:13px;outline:none;font-family:inherit"/>
+        <button class="btn btn-purple" onclick="sendChat()" id="chat-send-btn">Envoyer ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+let sales = [];
+let currentImgUrl = null;
+let imgMode = 'enhance';
+let selectedStyle = 'Studio blanc épuré';
+let chatHistory = [];
+let annImageFile = null;
+let enhanceImageFile = null;
+
+// ════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ════════════════════════════════════════════════════════
+function switchTab(i) {
+  document.querySelectorAll('.tab-pane').forEach((p,j) => p.classList.toggle('active',i===j));
+  document.querySelectorAll('.tab-btn').forEach((b,j) => b.classList.toggle('active',i===j));
+  if(i===3) renderDashboard();
+}
+
+// ════════════════════════════════════════════════════════
+// CLAUDE API
+// ════════════════════════════════════════════════════════
+async function callClaude(messages, system='', maxTokens=1200) {
+  const body = { model:'claude-sonnet-4-20250514', max_tokens:maxTokens, messages };
+  if(system) body.system = system;
+  const res = await fetch('/api/claude', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+  });
+  const data = await res.json();
+  return data.content?.map(c=>c.text||'').join('') || '';
+}
+
+function fileToBase64(file) {
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(r.result.split(',')[1]);
+    r.onerror=rej;
+    r.readAsDataURL(file);
+  });
+}
+
+// ════════════════════════════════════════════════════════
+// ANNONCE TAB
+// ════════════════════════════════════════════════════════
+function handleAnnDrop(e) {
+  e.preventDefault();
+  document.getElementById('ann-drop').classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if(f && f.type.startsWith('image/')) handleAnnFile(f);
+}
+function handleAnnFile(file) {
+  annImageFile = file;
+  const url = URL.createObjectURL(file);
+  const dc = document.getElementById('ann-drop-content');
+  dc.innerHTML = `<img src="${url}" style="max-height:210px;max-width:100%;object-fit:contain;border-radius:8px"/>`;
+  document.getElementById('ann-change-btn').style.display = 'block';
+  document.getElementById('ann-gen-btn').disabled = false;
+}
+function clearAnnImage() {
+  annImageFile = null;
+  document.getElementById('ann-drop-content').innerHTML = `
+    <div style="font-size:42px;text-align:center">📷</div>
+    <div class="dropzone-hint">Glisse ta photo ici</div>
+    <div class="dropzone-hint2">ou clique pour choisir</div>`;
+  document.getElementById('ann-change-btn').style.display = 'none';
+  document.getElementById('ann-gen-btn').disabled = true;
+  document.getElementById('ann-result').style.display = 'none';
+  document.getElementById('ann-empty').style.display = 'block';
+  document.getElementById('ann-copy-all-btn').style.display = 'none';
+}
+
+async function generateAnnonce() {
+  if(!annImageFile) return;
+  const btn = document.getElementById('ann-gen-btn');
+  btn.disabled = true; btn.textContent = '⏳ Analyse…';
+  document.getElementById('ann-spinner').style.display = 'block';
+  document.getElementById('ann-empty').style.display = 'none';
+  document.getElementById('ann-result').style.display = 'none';
+
+  try {
+    const b64 = await fileToBase64(annImageFile);
+    const system = `Tu es un expert vendeur Vinted top 1%. Analyse la photo et génère une annonce PARFAITE.
+Réponds UNIQUEMENT en JSON valide sans markdown ni backticks.
+Format: {"title":"...","description":"...","price":XX,"brand":"...","category":"...","condition":"...","tags":["t1","t2","t3","t4","t5"]}
+- title: max 60 car, accrocheur avec mots-clés SEO
+- description: 150-200 mots, emojis, storytelling, mots-clés Vinted, appel à l'action
+- price: prix juste marché Vinted en euros entier
+- brand: marque stylée crédible si non visible (ex: "Maison Éclat","Urban Thread","Nova Basics","Atelier Nude")
+- tags: 5 tags SEO populaires Vinted`;
+
+    const extra = document.getElementById('ann-extra').value;
+    const raw = await callClaude([{role:'user',content:[
+      {type:'image',source:{type:'base64',media_type:annImageFile.type,data:b64}},
+      {type:'text',text:`Génère une annonce Vinted parfaite. Infos: ${extra||'aucune'}`}
+    ]}], system, 1500);
+
+    let data;
+    try { data = JSON.parse(raw.replace(/```json|```/g,'').trim()); }
+    catch { data = {title:'Article tendance',description:raw,price:20,brand:'Nova Basics',category:'Femme',condition:'Bon état',tags:['mode','vinted','tendance','vintage','style']}; }
+
+    document.getElementById('ann-title-val').textContent = data.title||'';
+    document.getElementById('ann-brand-val').textContent = data.brand||'';
+    document.getElementById('ann-cat-val').textContent = data.category||'';
+    document.getElementById('ann-cond-val').textContent = data.condition||'';
+    document.getElementById('ann-price-val').textContent = (data.price||0)+'€';
+    document.getElementById('ann-desc-val').textContent = data.description||'';
+    const tw = document.getElementById('ann-tags-wrap');
+    tw.innerHTML = (data.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join('');
+    window._annData = data;
+
+    document.getElementById('ann-result').style.display = 'flex';
+    document.getElementById('ann-copy-all-btn').style.display = 'inline-flex';
+  } catch(e) {
+    alert('Erreur lors de la génération. Réessaie.');
+  } finally {
+    btn.disabled = false; btn.textContent = '✨ Générer l\'annonce parfaite';
+    document.getElementById('ann-spinner').style.display = 'none';
+  }
+}
+
+function copyField(id, key) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text);
+  // visual feedback handled inline
+}
+
+function copyAnnAll() {
+  const d = window._annData;
+  if(!d) return;
+  const text = `${d.title}\n\n${d.description}\n\nMarque: ${d.brand} | Prix: ${d.price}€ | État: ${d.condition}`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.getElementById('ann-copy-btn2');
+    const btn2 = document.getElementById('ann-copy-all-btn');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copié !'; btn.style.background = 'linear-gradient(135deg,#16a34a,#22c55e)';
+    btn2.textContent = '✓ Copié !';
+    setTimeout(()=>{ btn.textContent = orig; btn.style.background=''; btn2.textContent='📋 Copier tout'; },2000);
+  });
+}
+
+// ════════════════════════════════════════════════════════
+// IMAGE TAB
+// ════════════════════════════════════════════════════════
+function setImgMode(mode) {
+  imgMode = mode;
+  document.getElementById('img-enhance-panel').style.display = mode==='enhance'?'block':'none';
+  document.getElementById('img-gen-panel').style.display = mode==='generate'?'block':'none';
+  document.getElementById('img-mode-enhance').className = 'btn '+(mode==='enhance'?'btn-purple':'btn-outline');
+  document.getElementById('img-mode-gen').className = 'btn '+(mode==='generate'?'btn-purple':'btn-outline');
+  resetImage();
+}
+
+function selectStyle(btn, style) {
+  selectedStyle = style;
+  document.querySelectorAll('.style-btn').forEach(b=>{b.className='btn btn-outline btn-sm style-btn';});
+  btn.className = 'btn btn-purple btn-sm style-btn active-style';
+}
+
+function handleImgEnhanceDrop(e) {
+  e.preventDefault();
+  document.getElementById('img-enhance-drop').classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if(f && f.type.startsWith('image/')) handleImgEnhanceFile(f);
+}
+function handleImgEnhanceFile(file) {
+  enhanceImageFile = file;
+  const url = URL.createObjectURL(file);
+  const dc = document.getElementById('img-enhance-drop-content');
+  dc.innerHTML = `<img src="${url}" style="max-height:190px;max-width:100%;object-fit:contain;border-radius:8px"/>`;
+  const btns = document.getElementById('img-enhance-btns');
+  btns.style.display = 'flex';
+}
+function clearEnhanceImage() {
+  enhanceImageFile = null;
+  document.getElementById('img-enhance-drop-content').innerHTML = `
+    <div style="font-size:40px;text-align:center">📷</div>
+    <div class="dropzone-hint">Glisse ta photo à améliorer</div>
+    <div class="dropzone-hint2">ou clique pour choisir</div>`;
+  document.getElementById('img-enhance-btns').style.display = 'none';
+  resetImage();
+}
+
+async function getImgPromptFromClaude(b64, mediaType, desc, style) {
+  let system, messages;
+  if(b64) {
+    system = `Tu es un photographe produit e-commerce expert. Analyse l'image et génère un prompt Stable Diffusion pour une version studio professionnelle AMÉLIORÉE. Réponds UNIQUEMENT avec le prompt en anglais, 80-100 mots max.`;
+    messages = [{role:'user',content:[
+      {type:'image',source:{type:'base64',media_type:mediaType,data:b64}},
+      {type:'text',text:'Génère le prompt photo studio pour cette photo.'}
+    ]}];
+  } else {
+    system = `Tu es un photographe produit expert. Génère un prompt Stable Diffusion ultra-détaillé pour une photo produit professionnelle. Réponds UNIQUEMENT avec le prompt en anglais, 80-100 mots.`;
+    messages = [{role:'user',content:`Photo produit de: ${desc}, style: ${style}`}];
+  }
+  return callClaude(messages, system, 200);
+}
+
+function showImgLoading(phase) {
+  document.getElementById('img-placeholder').style.display = 'none';
+  document.getElementById('img-result-wrap').style.display = 'none';
+  document.getElementById('img-error-wrap').style.display = 'none';
+  document.getElementById('img-loading').style.display = 'flex';
+  document.getElementById('img-result-phase').textContent = phase;
+}
+function showImgResult(url) {
+  document.getElementById('img-loading').style.display = 'none';
+  const img = document.getElementById('img-result');
+  img.src = url;
+  document.getElementById('img-result-wrap').style.display = 'flex';
+  document.getElementById('img-download-btn').style.display = 'inline-flex';
+  currentImgUrl = url;
+}
+function imgError() {
+  document.getElementById('img-loading').style.display = 'none';
+  document.getElementById('img-result-wrap').style.display = 'none';
+  document.getElementById('img-error-wrap').style.display = 'block';
+}
+function resetImage() {
+  document.getElementById('img-placeholder').style.display = 'flex';
+  document.getElementById('img-loading').style.display = 'none';
+  document.getElementById('img-result-wrap').style.display = 'none';
+  document.getElementById('img-error-wrap').style.display = 'none';
+  document.getElementById('img-prompt-box').style.display = 'none';
+  document.getElementById('img-download-btn').style.display = 'none';
+  currentImgUrl = null;
+}
+
+async function runImageGen(b64, mediaType, desc, style) {
+  showImgLoading('Génération du prompt IA…');
+  try {
+    const prompt = await getImgPromptFromClaude(b64, mediaType, desc, style);
+    document.getElementById('img-prompt-text').textContent = prompt;
+    document.getElementById('img-prompt-box').style.display = 'block';
+
+    showImgLoading('Création de la photo…');
+
+    // Use Pollinations with the generated prompt
+    const suffix = ', product photography, clean professional studio, high resolution, sharp, 4k';
+    const fullPrompt = prompt + suffix;
+    const encoded = encodeURIComponent(fullPrompt);
+    const seed = Math.floor(Math.random()*99999);
+    const url = `https://image.pollinations.ai/prompt/${encoded}?width=512&height=512&nologo=true&model=flux&seed=${seed}`;
+
+    // Pre-load image before showing
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => showImgResult(url);
+    img.onerror = () => {
+      // Try alternate seed
+      const url2 = `https://image.pollinations.ai/prompt/${encoded}?width=512&height=512&nologo=true&seed=${seed+1}`;
+      document.getElementById('img-result').src = url2;
+      showImgResult(url2);
+    };
+    img.src = url;
+  } catch(e) {
+    document.getElementById('img-loading').style.display = 'none';
+    document.getElementById('img-error-wrap').style.display = 'block';
+  }
+}
+
+async function enhanceImage() {
+  if(!enhanceImageFile) return;
+  const btn = document.getElementById('img-enhance-btn');
+  btn.disabled = true; btn.textContent = '⏳ En cours…';
+  document.getElementById('img-enhance-spinner').style.display = 'block';
+  try {
+    const b64 = await fileToBase64(enhanceImageFile);
+    await runImageGen(b64, enhanceImageFile.type, null, null);
+  } finally {
+    btn.disabled = false; btn.textContent = '🚀 Améliorer la photo';
+    document.getElementById('img-enhance-spinner').style.display = 'none';
+  }
+}
+
+async function generateImage() {
+  const desc = document.getElementById('img-gen-desc').value.trim();
+  if(!desc) return;
+  const btn = document.getElementById('img-gen-btn');
+  btn.disabled = true; btn.textContent = '⏳ En cours…';
+  document.getElementById('img-gen-spinner').style.display = 'block';
+  try {
+    await runImageGen(null, null, desc, selectedStyle);
+  } finally {
+    btn.disabled = false; btn.textContent = '✨ Générer la photo';
+    document.getElementById('img-gen-spinner').style.display = 'none';
+  }
+}
+
+function downloadImage() {
+  if(!currentImgUrl) return;
+  const a = document.createElement('a');
+  a.href = currentImgUrl;
+  a.download = 'photo-vinted-pro.jpg';
+  a.target = '_blank';
+  a.click();
+}
+
+// ════════════════════════════════════════════════════════
+// COMPTA
+// ════════════════════════════════════════════════════════
+function toggleComptaForm() {
+  const f = document.getElementById('compta-form');
+  const btn = document.getElementById('compta-toggle-btn');
+  const open = f.style.display === 'none' || f.style.display === '';
+  f.style.display = open ? 'block' : 'none';
+  btn.textContent = open ? '✕ Annuler' : '+ Ajouter une vente';
+  if(open) {
+    // set today's date
+    document.getElementById('c-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('c-item').focus();
+  }
+}
+
+function updateLivePreview() {
+  const buy = parseFloat(document.getElementById('c-buy').value);
+  const sell = parseFloat(document.getElementById('c-sell').value);
+  const lp = document.getElementById('live-preview');
+  if(!isNaN(buy) && !isNaN(sell) && buy > 0 && sell > 0) {
+    lp.style.display = 'flex';
+    const margin = sell - buy;
+    const coeff = (sell/buy).toFixed(2);
+    const pct = ((margin/buy)*100).toFixed(0);
+    document.getElementById('lp-margin').textContent = (margin>=0?'+':'')+margin.toFixed(2)+'€';
+    document.getElementById('lp-margin').style.color = margin>=0 ? 'var(--green)' : 'var(--red)';
+    document.getElementById('lp-coeff').textContent = 'x'+coeff;
+    document.getElementById('lp-pct').textContent = (margin>=0?'+':'')+pct+'%';
+    const msgs = margin>20?'🔥 Excellente marge !':margin>10?'✅ Bonne affaire !':margin>0?'💛 Marge correcte':'⚠️ Attention marge négative';
+    document.getElementById('lp-msg').textContent = msgs;
+  } else { lp.style.display = 'none'; }
+}
+
+function addSale() {
+  const item = document.getElementById('c-item').value.trim();
+  const buy = parseFloat(document.getElementById('c-buy').value);
+  const sell = parseFloat(document.getElementById('c-sell').value);
+  const date = document.getElementById('c-date').value;
+  const platform = document.getElementById('c-platform').value;
+  if(!item || isNaN(buy) || isNaN(sell)) { alert('Remplis tous les champs obligatoires !'); return; }
+  const margin = sell - buy;
+  const coeff = (sell/buy).toFixed(2);
+  const pct = ((margin/buy)*100).toFixed(1);
+  sales.unshift({ id:Date.now(), item, buy, sell, margin, coeff:parseFloat(coeff), pct:parseFloat(pct), date, platform });
+  document.getElementById('c-item').value = '';
+  document.getElementById('c-buy').value = '';
+  document.getElementById('c-sell').value = '';
+  document.getElementById('live-preview').style.display = 'none';
+  toggleComptaForm();
+  renderSales();
+  updateComptaStats();
+  updateGlobalBadge();
+}
+
+function deleteSale(id) {
+  sales = sales.filter(s=>s.id!==id);
+  renderSales();
+  updateComptaStats();
+  updateGlobalBadge();
+}
+
+function renderSales() {
+  const empty = document.getElementById('sales-empty');
+  const table = document.getElementById('sales-table');
+  const rows = document.getElementById('sales-rows');
+  const badge = document.getElementById('sale-count-badge');
+  badge.textContent = sales.length + (sales.length===1?' vente':' ventes');
+  if(sales.length===0) { empty.style.display='block'; table.style.display='none'; return; }
+  empty.style.display='none'; table.style.display='block';
+  rows.innerHTML = sales.map(s=>`
+    <div class="table-row fadein" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 100px">
+      <div>
+        <div style="font-weight:700;color:var(--text)">${s.item}</div>
+        <div style="font-size:11px;color:var(--muted)">${s.platform}</div>
+      </div>
+      <span style="color:var(--red);font-weight:700">${s.buy}€</span>
+      <span style="color:var(--green);font-weight:700">${s.sell}€</span>
+      <span style="color:${s.margin>=0?'var(--purple2)':'var(--red)'};font-weight:800">${s.margin>=0?'+':''}${s.margin.toFixed(2)}€</span>
+      <span style="background:rgba(${s.coeff>=2?'34,197,94':'245,158,11'},.15);color:${s.coeff>=2?'var(--green)':'var(--amber)'};border:1px solid rgba(${s.coeff>=2?'34,197,94':'245,158,11'},.3);border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700">x${s.coeff}</span>
+      <span style="color:var(--muted);font-size:12px">${s.date}</span>
+      <button onclick="deleteSale(${s.id})" class="btn btn-outline btn-sm" style="color:var(--red);border-color:rgba(239,68,68,.3);padding:5px 10px">✕</button>
+    </div>`).join('');
+}
+
+function updateComptaStats() {
+  const invest = sales.reduce((a,s)=>a+s.buy,0);
+  const rev = sales.reduce((a,s)=>a+s.sell,0);
+  const profit = sales.reduce((a,s)=>a+s.margin,0);
+  const avgC = sales.length ? (sales.reduce((a,s)=>a+s.coeff,0)/sales.length).toFixed(2) : null;
+  document.getElementById('c-stat-invest').textContent = invest.toFixed(2)+'€';
+  document.getElementById('c-stat-sell').textContent = rev.toFixed(2)+'€';
+  document.getElementById('c-stat-profit').textContent = (profit>=0?'+':'')+profit.toFixed(2)+'€';
+  document.getElementById('c-stat-coeff').textContent = avgC ? 'x'+avgC : '—';
+}
+
+function updateGlobalBadge() {
+  const profit = sales.reduce((a,s)=>a+s.margin,0);
+  const badge = document.getElementById('global-profit-badge');
+  if(sales.length>0) {
+    badge.style.display='inline';
+    badge.style.cssText += ';background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.28)';
+    badge.textContent = '💰 '+profit.toFixed(0)+'€ gagnés';
+  } else { badge.style.display='none'; }
+}
+
+// ════════════════════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════════════════════
+function renderDashboard() {
+  const profit = sales.reduce((a,s)=>a+s.margin,0);
+  const invest = sales.reduce((a,s)=>a+s.buy,0);
+  const avgC = sales.length ? (sales.reduce((a,s)=>a+s.coeff,0)/sales.length).toFixed(2) : null;
+  document.getElementById('d-profit').textContent = (profit>=0?'+':'')+profit.toFixed(2)+'€';
+  document.getElementById('d-count').textContent = sales.length;
+  document.getElementById('d-coeff').textContent = avgC ? 'x'+avgC : '—';
+  document.getElementById('d-invest').textContent = invest.toFixed(2)+'€';
+
+  // Best sale
+  if(sales.length>0) {
+    const best = sales.reduce((a,b)=>b.margin>a.margin?b:a);
+    document.getElementById('dash-best-card').style.display = 'block';
+    document.getElementById('dash-best-name').textContent = best.item;
+    document.getElementById('dash-best-badges').innerHTML =
+      `<span style="background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:3px 10px;font-size:12px;font-weight:700">+${best.margin.toFixed(2)}€</span>
+       <span style="background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:3px 10px;font-size:12px;font-weight:700">x${best.coeff}</span>`;
+    document.getElementById('dash-best-detail').textContent = `Acheté ${best.buy}€ → Vendu ${best.sell}€ sur ${best.platform}`;
+  } else {
+    document.getElementById('dash-best-card').style.display = 'none';
+  }
+
+  // Bar chart
+  const chart = document.getElementById('dash-chart');
+  const empty = document.getElementById('dash-chart-empty');
+  if(sales.length===0) { chart.style.display='none'; empty.style.display='block'; return; }
+  chart.style.display='flex'; empty.style.display='none';
+  const recent = [...sales].slice(0,10).reverse();
+  const maxM = Math.max(...recent.map(s=>Math.abs(s.margin)),1);
+  chart.innerHTML = recent.map(s=>{
+    const h = Math.max(6, (Math.abs(s.margin)/maxM)*140);
+    const col = s.margin>=0?'linear-gradient(180deg,#8b5cf6,#a855f7)':'linear-gradient(180deg,#b91c1c,#ef4444)';
+    return `<div class="bar-wrap">
+      <div class="bar-val">${s.margin>=0?'+':''}${s.margin.toFixed(0)}€</div>
+      <div class="bar" style="height:${h}px;background:${col}"></div>
+      <div class="bar-lbl">${s.item.slice(0,10)}</div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// SURPRISE TAB
+// ════════════════════════════════════════════════════════
+async function fetchQuote() {
+  const qs = document.getElementById('quote-spinner');
+  const qt = document.getElementById('quote-text');
+  qs.style.display = 'flex'; qt.style.display = 'none';
+  const system = `Tu es un coach motivationnel pour vendeurs Vinted. Génère une citation ultra-motivante (max 20 mots) en français. UNIQUEMENT la citation, sans guillemets.`;
+  const q = await callClaude([{role:'user',content:'Une citation motivante pour un vendeur Vinted.'}], system, 100);
+  qs.style.display = 'none'; qt.style.display = 'block';
+  qt.textContent = `"${q.trim()}"`;
+}
+
+function revealSurprise() {
+  document.getElementById('surprise-reveal').style.display = 'none';
+  document.getElementById('surprise-content').style.display = 'flex';
+  fetchQuote();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if(!msg) return;
+  input.value = '';
+  appendMsg('user', msg);
+  chatHistory.push({role:'user', content: msg});
+
+  const salesCtx = sales.length > 0
+    ? `Ventes: ${sales.map(s=>`${s.item} (achat ${s.buy}€ → vente ${s.sell}€, marge ${s.margin.toFixed(2)}€)`).join('; ')}.`
+    : 'Aucune vente enregistrée.';
+
+  const system = `Tu es un coach expert en revente Vinted, 10 ans d'expérience. Tu connais le marché, les tendances, la photo produit et le SEO Vinted. Tu es motivant, direct, concis (3-4 phrases max). Tu tutoies. Contexte utilisateur: ${salesCtx}`;
+
+  document.getElementById('chat-send-btn').disabled = true;
+  const typing = appendMsg('assistant', '…', true);
+
+  const msgs = chatHistory.map(m=>({role:m.role, content:m.content}));
+  const reply = await callClaude(msgs, system, 500);
+  typing.remove();
+  appendMsg('assistant', reply);
+  chatHistory.push({role:'assistant', content: reply});
+  document.getElementById('chat-send-btn').disabled = false;
+}
+
+function appendMsg(role, text, typing=false) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role} fadein`;
+  if(typing) div.style.opacity = '0.6';
+  div.textContent = text;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return div;
+}
+
+function sendChip(btn) {
+  document.getElementById('chat-input').value = btn.textContent;
+  document.getElementById('chip-row')?.remove();
+  sendChat();
+}
+</script>
+</body>
+</html>
